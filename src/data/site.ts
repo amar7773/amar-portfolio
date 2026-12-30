@@ -3,8 +3,8 @@
  * your links, contact details, and all the text on the page.
  */
 import {
-  BrainCircuit, Briefcase, Calculator, Factory, GitBranch, IdCard, Layers, MessagesSquare,
-  Radar, Server, Smartphone, Store, Users, type LucideIcon,
+  Boxes, BrainCircuit, Briefcase, Calculator, Factory, GitBranch, IdCard, Layers, MessagesSquare, MonitorSmartphone, MonitorUp, Plug,
+  Radar, Rocket, Server, Smartphone, Store, Users, type LucideIcon,
 } from 'lucide-react'
 
 /* ------------------------------------------------------------------ */
@@ -233,15 +233,20 @@ export type TimelineItem = {
   current?: boolean
   title: string
   place: string
+  /** Department or focus, shown under the title. */
+  focus?: string
   url?: string
   points: string[]
+  /** One icon per point, for current roles. */
+  icons?: LucideIcon[]
 }
 
+/** Every entry marked `current` gets a full-width panel; the rest become cards. */
 export const timeline: TimelineItem[] = [
   {
     when: 'Current',
     current: true,
-    title: 'AI/ML Intern',
+    title: 'AI/ML Engineer',
     place: 'Signet AI',
     url: 'https://signetai.in',
     points: [
@@ -249,6 +254,21 @@ export const timeline: TimelineItem[] = [
       'Converting legacy desktop ERPs into web systems',
       'Building B2B lead-discovery pipelines using DuckDB and Overture Maps',
     ],
+    icons: [Boxes, MonitorUp, Radar],
+  },
+  {
+    when: 'Current',
+    current: true,
+    title: 'Software Engineer',
+    focus: 'App & Software Development',
+    place: 'Steelglow LLP',
+    points: [
+      'Full-stack web, desktop, and mobile application development',
+      'ERP and costing software architecture',
+      'API integrations',
+      'Production deployments',
+    ],
+    icons: [MonitorSmartphone, Factory, Plug, Rocket],
   },
   {
     when: 'Until August 2026',
