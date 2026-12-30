@@ -36,7 +36,7 @@ export default function App() {
       <a href="#main" className="btn btn-primary fixed left-4 top-3 z-60 -translate-y-24 focus:translate-y-0">Skip to content</a>
       <Navbar onSearch={openSearch} />
       <main id="main">
-        <Hero />
+        <Hero onSearch={openSearch} />
         <Experience />
         <Projects onAsk={setTopic} />
         <Archive />
@@ -50,7 +50,7 @@ export default function App() {
         onClose={() => setSearching(false)}
         onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
       >
-        {searching && <WorkSearch id="command" autoFocus onPick={() => dialog.current?.close()} />}
+        {searching && <WorkSearch id="command" autoFocus suggestions onPick={() => dialog.current?.close()} />}
       </dialog>
     </>
   )

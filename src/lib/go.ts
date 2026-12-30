@@ -4,10 +4,12 @@ export function go(id: string) {
   if (!el) return
   el.scrollIntoView({ block: 'start' })
   history.replaceState(null, '', `#${id}`)
-  if (el.classList.contains('card')) {
-    el.classList.remove('flash')
-    void el.offsetWidth // restarts the animation
-    el.classList.add('flash')
+  // Project ids sit on a marker just before the card, because the card itself is sticky.
+  const card = el.nextElementSibling
+  if (card?.classList.contains('card')) {
+    card.classList.remove('flash')
+    void (card as HTMLElement).offsetWidth // restarts the animation
+    card.classList.add('flash')
   }
 }
 

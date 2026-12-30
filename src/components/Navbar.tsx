@@ -45,7 +45,7 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/8 bg-zinc-950/75 backdrop-blur-xl">
-      <nav aria-label="Main" className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+      <nav aria-label="Main" className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <a href="#about" onClick={() => setOpen(false)} className="text-lg font-bold text-zinc-50 [font-stretch:115%]">{site.brand}</a>
 
         <div ref={list} className="relative hidden items-center lg:flex">

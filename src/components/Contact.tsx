@@ -108,7 +108,7 @@ export function Contact({ topic, onTopic }: Props) {
           </div>
         </Section>
         <footer className="border-t border-white/10">
-          <p className="mx-auto max-w-6xl px-5 py-10 text-zinc-400 sm:px-8">{site.footer}</p>
+          <p className="mx-auto max-w-7xl px-5 py-10 text-zinc-400 sm:px-8">{site.footer}</p>
         </footer>
       </div>
     </div>

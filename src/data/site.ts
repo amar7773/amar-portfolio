@@ -48,8 +48,8 @@ export type Project = {
   description: string
   stack: string[]
   icon: LucideIcon
-  /** Full-width card. */
-  wide?: boolean
+  /** Colour of the light behind the picture. */
+  glow: string
   /** Files: public/images/projects/<id>.webp (large) and <id>-960.webp (small), both 16:9. */
   preview: Preview
   /** Shown under the enlarged picture: `flow` for steps in order, `modules` for parts of a system. */
@@ -68,13 +68,13 @@ export const projects: Project[] = [
       'A full-stack platform where each company runs its own AI assistant, grounded in its own knowledge. Includes Razorpay billing and separate Super Admin and Company Admin dashboards.',
     stack: ['Python', 'FastAPI', 'Node.js', 'React', 'MongoDB', 'Vector Database (RAG)', 'Low-Latency LLM API'],
     icon: MessagesSquare,
+    glow: '#6366f1',
     preview: {
       alt: 'Lipsora homepage with a 3D digital human beside the headline',
       width: 1450,
       height: 816,
       address: 'lipsora.swiftzap.in',
     },
-    wide: true,
     flow: ['Visitor question', 'Vector Database (RAG)', 'Low-Latency LLM API', 'Live talking avatar'],
     live: 'https://lipsora.swiftzap.in',
   },
@@ -86,6 +86,7 @@ export const projects: Project[] = [
       'One web system for the whole plant, integrating Factory, HR, Process/QC, and Supplier Master modules and connected to the costing platform.',
     stack: ['React', 'Node.js', 'FastAPI', 'VPS Deployment'],
     icon: Factory,
+    glow: '#10b981',
     preview: {
       alt: 'ERP dashboard mockup with work orders, attendance, QC pass rate, daily output and production stages',
       width: 1920,
@@ -102,6 +103,7 @@ export const projects: Project[] = [
       'Turns product costings into quotations and Proforma Invoices, with PDF and Excel export. The desktop app works offline first and syncs to the cloud.',
     stack: ['React', 'Electron', 'Node.js', 'FastAPI', 'MongoDB'],
     icon: Calculator,
+    glow: '#22d3ee',
     preview: {
       alt: 'Costing mockup with a component cost sheet beside a Proforma Invoice ready to export',
       width: 1920,
@@ -118,6 +120,7 @@ export const projects: Project[] = [
       'Finds business leads in India and international markets from a plain-language prompt, using Overture Maps Places data. Comes with a URL-only Chrome extension.',
     stack: ['Python', 'DuckDB', 'Chrome Extension', 'React'],
     icon: Radar,
+    glow: '#14b8a6',
     preview: {
       alt: 'Lead search mockup with a plain-language prompt, a map of results and a list of matching businesses',
       width: 1920,
@@ -134,6 +137,7 @@ export const projects: Project[] = [
       'A talking avatar that answers HR questions by voice, using NLP intent classification, RAG, and LLM tool calling. An API scores interviews automatically.',
     stack: ['Python', 'FastAPI', 'React', 'RAG', 'WebRTC'],
     icon: Users,
+    glow: '#0ea5e9',
     preview: {
       alt: 'HR assistant mockup with a talking avatar, an English and Hindi chat and an interview score',
       width: 1920,
@@ -150,13 +154,13 @@ export const projects: Project[] = [
       'Business customers place orders and see delivery estimates from an Android app, backed by a Node.js API and an admin panel.',
     stack: ['React Native', 'Node.js', 'MongoDB'],
     icon: Smartphone,
+    glow: '#34d399',
     preview: {
       alt: 'Ordering mockup with an admin order list beside an Android app showing a delivery estimate',
       width: 1920,
       height: 1080,
       mockup: true,
     },
-    wide: true,
     modules: ['Android app', 'Order management', 'Delivery estimates', 'Admin panel'],
   },
 ]

@@ -24,10 +24,10 @@ export function Reveal({ children, className = '' }: { children: ReactNode; clas
 
 export function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-6xl px-5 py-18 sm:px-8 sm:py-24">
+    <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-7xl px-5 py-18 sm:px-8 sm:py-28">
       <Reveal className="mb-12 sm:mb-16">
-        <h2 id={`${id}-title`} className="text-3xl font-semibold leading-tight sm:text-[2.75rem]">{title}</h2>
-        {intro && <p className="mt-4 max-w-xl text-lg text-zinc-400">{intro}</p>}
+        <h2 id={`${id}-title`} className="text-4xl font-semibold leading-[1.05] sm:text-6xl">{title}</h2>
+        {intro && <p className="mt-5 max-w-2xl text-lg text-zinc-400 sm:text-xl">{intro}</p>}
       </Reveal>
       {children}
     </section>
