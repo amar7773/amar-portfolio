@@ -30,7 +30,16 @@ export const contact = {
 /*    an "Ask for a walkthrough" button that preselects it in Contact. */
 /* ------------------------------------------------------------------ */
 
-export type Step = { label: string; detail: string }
+export type Preview = {
+  /** Describes the picture for screen readers and search engines. */
+  alt: string
+  width: number
+  height: number
+  /** Shows a browser address bar above the picture. */
+  address?: string
+  /** True for an illustration with sample data; the enlarged view says so. */
+  mockup?: boolean
+}
 
 export type Project = {
   id: string
@@ -41,8 +50,10 @@ export type Project = {
   icon: LucideIcon
   /** Full-width card. */
   wide?: boolean
-  /** The diagram: `flow` for steps in order, `modules` for parts of a system. */
-  flow?: Step[]
+  /** Files: public/images/projects/<id>.webp (large) and <id>-960.webp (small), both 16:9. */
+  preview: Preview
+  /** Shown under the enlarged picture: `flow` for steps in order, `modules` for parts of a system. */
+  flow?: string[]
   modules?: string[]
   live?: string
   github?: string
@@ -57,14 +68,15 @@ export const projects: Project[] = [
       'A full-stack platform where each company runs its own AI assistant, grounded in its own knowledge. Includes Razorpay billing and separate Super Admin and Company Admin dashboards.',
     stack: ['Python', 'FastAPI', 'Node.js', 'React', 'MongoDB', 'Vector Database (RAG)', 'Low-Latency LLM API'],
     icon: MessagesSquare,
+    preview: {
+      alt: 'Lipsora homepage with a 3D digital human beside the headline',
+      width: 1450,
+      height: 816,
+      address: 'lipsora.swiftzap.in',
+    },
     wide: true,
-    flow: [
-      { label: 'Visitor question', detail: 'Asked on the company website' },
-      { label: 'Vector Database (RAG)', detail: "Finds passages in that company's knowledge" },
-      { label: 'Low-Latency LLM API', detail: 'Writes a grounded answer' },
-      { label: 'Live talking avatar', detail: 'Speaks it back' },
-    ],
-    live: 'https://lipsora.swiftzap.in/dashboard',
+    flow: ['Visitor question', 'Vector Database (RAG)', 'Low-Latency LLM API', 'Live talking avatar'],
+    live: 'https://lipsora.swiftzap.in',
   },
   {
     id: 'erp-suite',
@@ -74,6 +86,12 @@ export const projects: Project[] = [
       'One web system for the whole plant, integrating Factory, HR, Process/QC, and Supplier Master modules and connected to the costing platform.',
     stack: ['React', 'Node.js', 'FastAPI', 'VPS Deployment'],
     icon: Factory,
+    preview: {
+      alt: 'ERP dashboard mockup with work orders, attendance, QC pass rate, daily output and production stages',
+      width: 1920,
+      height: 1080,
+      mockup: true,
+    },
     modules: ['Factory', 'HR', 'Process / QC', 'Supplier Master'],
   },
   {
@@ -84,12 +102,13 @@ export const projects: Project[] = [
       'Turns product costings into quotations and Proforma Invoices, with PDF and Excel export. The desktop app works offline first and syncs to the cloud.',
     stack: ['React', 'Electron', 'Node.js', 'FastAPI', 'MongoDB'],
     icon: Calculator,
-    flow: [
-      { label: 'Costing', detail: '' },
-      { label: 'Quotation', detail: '' },
-      { label: 'Proforma Invoice', detail: '' },
-      { label: 'PDF / Excel', detail: '' },
-    ],
+    preview: {
+      alt: 'Costing mockup with a component cost sheet beside a Proforma Invoice ready to export',
+      width: 1920,
+      height: 1080,
+      mockup: true,
+    },
+    flow: ['Costing', 'Quotation', 'Proforma Invoice', 'PDF / Excel'],
   },
   {
     id: 'lead-extractor',
@@ -99,12 +118,13 @@ export const projects: Project[] = [
       'Finds business leads in India and international markets from a plain-language prompt, using Overture Maps Places data. Comes with a URL-only Chrome extension.',
     stack: ['Python', 'DuckDB', 'Chrome Extension', 'React'],
     icon: Radar,
-    flow: [
-      { label: 'Prompt', detail: '' },
-      { label: 'Multi-language filters', detail: '' },
-      { label: 'DuckDB query', detail: '' },
-      { label: 'Lead list', detail: '' },
-    ],
+    preview: {
+      alt: 'Lead search mockup with a plain-language prompt, a map of results and a list of matching businesses',
+      width: 1920,
+      height: 1080,
+      mockup: true,
+    },
+    flow: ['Prompt', 'Multi-language filters', 'DuckDB query', 'Lead list'],
   },
   {
     id: 'avtar-hr',
@@ -114,12 +134,13 @@ export const projects: Project[] = [
       'A talking avatar that answers HR questions by voice, using NLP intent classification, RAG, and LLM tool calling. An API scores interviews automatically.',
     stack: ['Python', 'FastAPI', 'React', 'RAG', 'WebRTC'],
     icon: Users,
-    flow: [
-      { label: 'Speech to text', detail: '' },
-      { label: 'Intent', detail: '' },
-      { label: 'RAG & tools', detail: '' },
-      { label: 'Avatar reply', detail: '' },
-    ],
+    preview: {
+      alt: 'HR assistant mockup with a talking avatar, an English and Hindi chat and an interview score',
+      width: 1920,
+      height: 1080,
+      mockup: true,
+    },
+    flow: ['Speech to text', 'Intent', 'RAG & tools', 'Avatar reply'],
   },
   {
     id: 'b2b-orders',
@@ -129,6 +150,12 @@ export const projects: Project[] = [
       'Business customers place orders and see delivery estimates from an Android app, backed by a Node.js API and an admin panel.',
     stack: ['React Native', 'Node.js', 'MongoDB'],
     icon: Smartphone,
+    preview: {
+      alt: 'Ordering mockup with an admin order list beside an Android app showing a delivery estimate',
+      width: 1920,
+      height: 1080,
+      mockup: true,
+    },
     wide: true,
     modules: ['Android app', 'Order management', 'Delivery estimates', 'Admin panel'],
   },
@@ -180,7 +207,7 @@ export const site = {
     'AI/ML Engineer & Full-Stack SaaS Developer building Generative AI, RAG systems, and scalable B2B web platforms.',
   metrics: ['10+ Production & ML Projects', 'Full-Stack SaaS & ERP', 'RAG & LLM Agents'],
   pitch:
-    'Available for custom AI RAG chatbots, FastAPI backends, and full-stack SaaS development (Upwork / Fiverr / Direct).',
+    'Available for custom AI RAG chatbots, FastAPI backends, and full-stack SaaS development (Fiverr / Direct).',
   location: 'Jodhpur, Rajasthan, India',
   footer: '© 2026 Amar Singh Rathore. Built in Rajasthan, India.',
 }
@@ -224,7 +251,7 @@ export const timeline: TimelineItem[] = [
   {
     when: 'Expected 2027',
     title: 'MCA',
-    place: 'Master of Computer Applications',
+    place: 'G.D. Memorial College',
     points: [],
   },
   {

@@ -9,7 +9,7 @@ const docs: Doc[] = [
     name: p.name,
     kind: p.kind,
     target: p.id,
-    text: [p.name, p.kind, p.kind, p.description, ...(p.flow ?? []).map((f) => `${f.label} ${f.detail}`), ...(p.modules ?? []), ...p.stack].join(' '),
+    text: [p.name, p.kind, p.kind, p.description, ...(p.flow ?? []), ...(p.modules ?? []), ...p.stack].join(' '),
   })),
   ...archive.map((a) => ({
     name: a.name,
