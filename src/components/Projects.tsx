@@ -62,7 +62,7 @@ function Card({ project: p, index, onAsk, onEnlarge }: CardProps) {
         onPointerMove={followPointer}
         onFocusCapture={uncover}
         style={{ '--i': index } as CSSProperties}
-        className="card mb-6 grid last:mb-0 lg:mb-12 lg:min-h-136 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]"
+        className="card mb-6 grid grid-cols-1 last:mb-0 lg:mb-12 lg:min-h-136 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]"
       >
         <div className="relative flex flex-col p-6 sm:p-10 max-lg:order-2">
           <p className="flex items-center gap-2.5 text-emerald-200"><Icon aria-hidden size={18} strokeWidth={1.8} className="shrink-0" />{p.kind}</p>

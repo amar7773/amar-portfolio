@@ -1,8 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { ArrowUpRight, ChevronDown, Mail, MessageCircle } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronDown, Copy, FileDown, Mail, MessageCircle } from 'lucide-react'
 import { contact, projects, site, socials } from '../data/site'
 import { emailEnquiry, whatsappEnquiry, whatsappLink } from '../lib/message'
-import { Reveal, Section } from './ui'
+import { Reveal } from './ui'
 
 const empty = { name: '', email: '', message: '' }
 const KEY = 'contact-draft'
@@ -21,6 +21,7 @@ type Props = { topic: string; onTopic: (project: string) => void }
 export function Contact({ topic, onTopic }: Props) {
   const [form, setForm] = useState(loadDraft)
   const [status, setStatus] = useState('')
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     try { sessionStorage.setItem(KEY, JSON.stringify(form)) } catch { /* storage is optional */ }
@@ -42,15 +43,26 @@ export function Contact({ topic, onTopic }: Props) {
     }
   }
 
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(contact.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch { /* the address is on screen, so it can still be copied by hand */ }
+  }
+
   const label = 'mb-2 block font-medium text-zinc-200'
-  const direct = 'group flex min-h-18 items-center gap-4 px-5 transition-colors hover:bg-white/4'
+  const direct = 'group flex min-h-18 items-center gap-4 px-5 py-3 transition-colors hover:bg-white/4'
 
   return (
-    <div className="relative">
-      <div aria-hidden className="ambient-end absolute inset-0" />
-      <div className="relative">
-        <Section id="contact" title="Let's build something" intro={site.pitch}>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16">
+    <>
+      <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-7xl px-3 py-18 sm:px-8 sm:py-28">
+        <div className="finale relative overflow-hidden rounded-3xl border border-white/12 px-5 py-12 sm:rounded-[2.5rem] sm:p-12 lg:p-16">
+          <Reveal className="mb-12 sm:mb-16">
+            <h2 id="contact-title" className="text-[2.75rem] font-semibold leading-[0.98] sm:text-7xl lg:text-[6.5rem]">Let's build something</h2>
+            <p className="mt-6 max-w-2xl text-lg text-zinc-300 sm:text-xl">{site.pitch}</p>
+          </Reveal>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16">
             <Reveal>
               <div className="divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/40">
                 <a href={whatsappLink("Hi Amar, I saw your portfolio and I'd like to talk about a project.")} target="_blank" rel="noreferrer" className={direct}>
@@ -58,16 +70,23 @@ export function Contact({ topic, onTopic }: Props) {
                   <span><span className="block font-semibold text-zinc-50">Chat on WhatsApp</span><span className="text-[15px] text-zinc-400">{contact.whatsappLabel}</span></span>
                   <ArrowUpRight aria-hidden size={18} className="ml-auto shrink-0 text-zinc-500 group-hover:text-emerald-300" />
                 </a>
-                <a href={`mailto:${contact.email}`} className={direct}>
+                <div className="flex items-center pr-3">
+                <a href={`mailto:${contact.email}`} className={`${direct} min-w-0 flex-1`}>
                   <Mail aria-hidden size={22} strokeWidth={1.7} className="shrink-0 text-emerald-300" />
                   <span className="min-w-0"><span className="block font-semibold text-zinc-50">Email</span><span className="block text-[15px] text-zinc-400 [overflow-wrap:anywhere]">{contact.email}</span></span>
-                  <ArrowUpRight aria-hidden size={18} className="ml-auto shrink-0 text-zinc-500 group-hover:text-emerald-300" />
                 </a>
+                <button type="button" onClick={copyEmail} aria-label={copied ? 'Email address copied' : 'Copy email address'} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg text-zinc-400 transition-colors hover:bg-white/8 hover:text-zinc-50">
+                  {copied ? <Check aria-hidden size={18} className="text-emerald-300" /> : <Copy aria-hidden size={18} />}
+                </button>
+                </div>
               </div>
               <ul className="mt-5 flex flex-wrap gap-3">
                 {socials.map(({ label: name, icon: Icon, url }) => (
                   <li key={name}><a href={url} target="_blank" rel="noreferrer" className="btn btn-quiet px-4"><Icon aria-hidden size={18} strokeWidth={1.8} className="text-zinc-400" />{name}</a></li>
                 ))}
+                {__HAS_RESUME__ && (
+                  <li><a href={`${import.meta.env.BASE_URL}resume.pdf`} download="Amar-Singh-Rathore-Resume.pdf" className="btn btn-primary px-4"><FileDown aria-hidden size={18} /> Download resume</a></li>
+                )}
               </ul>
               <p className="mt-8 text-zinc-400">{site.location}</p>
             </Reveal>
@@ -106,11 +125,12 @@ export function Contact({ topic, onTopic }: Props) {
               </form>
             </Reveal>
           </div>
-        </Section>
-        <footer className="border-t border-white/10">
-          <p className="mx-auto max-w-7xl px-5 py-10 text-zinc-400 sm:px-8">{site.footer}</p>
-        </footer>
-      </div>
-    </div>
+        </div>
+      </section>
+      <footer className="overflow-hidden border-t border-white/10">
+        <p className="mx-auto max-w-7xl px-5 pt-10 text-zinc-400 sm:px-8">{site.footer}</p>
+        <p aria-hidden className="wordmark select-none text-center font-bold">{site.brand}</p>
+      </footer>
+    </>
   )
 }

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { archive, mernApps } from '../data/site'
+import { ModelArt } from './ModelArt'
 import { Reveal, Section } from './ui'
 
 function Out({ url, children, label }: { url: string; children: string; label?: string }) {
@@ -14,20 +15,25 @@ function Out({ url, children, label }: { url: string; children: string; label?: 
 export function Archive() {
   return (
     <Section id="archive" title="ML & full-stack archive">
-      <Reveal className="overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/30">
-        <div className="grid divide-y divide-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
-          {archive.map((a) => (
-            <article key={a.name} className="flex flex-col p-6 transition-colors hover:bg-white/2 sm:p-8">
-              <h3 className="text-lg font-semibold leading-snug">{a.name}</h3>
-              <p className="mt-3 text-zinc-400">{a.description}</p>
-              <p className="mb-5 mt-4 text-sm text-cyan-200">{a.stack.join(', ')}</p>
-              <p className="mt-auto flex flex-wrap gap-x-6">
-                {a.links.map((l) => <Out key={l.url} url={l.url} label={`${a.name}: ${l.label} on GitHub`}>{l.label}</Out>)}
-              </p>
+      <div className="grid gap-5 md:grid-cols-3">
+        {archive.map((a) => (
+          <Reveal key={a.name}>
+            <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0d0d10] transition-colors hover:border-white/22">
+              <div className="border-b border-white/8 bg-zinc-950/60 px-6 py-7"><ModelArt art={a.art} /></div>
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <h3 className="text-xl font-semibold leading-snug">{a.name}</h3>
+                <p className="mt-3 text-zinc-400">{a.description}</p>
+                <p className="mb-5 mt-4 text-sm text-cyan-200">{a.stack.join(', ')}</p>
+                <p className="mt-auto flex flex-wrap gap-x-6">
+                  {a.links.map((l) => <Out key={l.url} url={l.url} label={`${a.name}: ${l.label} on GitHub`}>{l.label}</Out>)}
+                </p>
+              </div>
             </article>
-          ))}
-        </div>
-        <article className="flex flex-col gap-x-12 gap-y-2 border-t border-white/10 p-6 sm:flex-row sm:items-center sm:px-8 sm:py-5">
+          </Reveal>
+        ))}
+      </div>
+      <Reveal className="mt-5 rounded-3xl border border-white/10 bg-[#0d0d10]">
+        <article className="flex flex-col gap-x-12 gap-y-2 p-6 sm:flex-row sm:items-center sm:px-8 sm:py-5">
           <h3 className="text-lg font-semibold">MERN web apps</h3>
           <ul className="flex flex-wrap items-center gap-x-8 text-zinc-300">
             {mernApps.map((m) => (

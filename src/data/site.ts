@@ -166,22 +166,26 @@ export const projects: Project[] = [
 ]
 
 export type Link = { label: string; url: string }
-export type ArchiveItem = { name: string; description: string; stack: string[]; links: Link[] }
+/** `art` picks the drawing on the card: a decision forest, a spam classifier or a price model. */
+export type ArchiveItem = { art: 'forest' | 'classes' | 'fit'; name: string; description: string; stack: string[]; links: Link[] }
 
 export const archive: ArchiveItem[] = [
   {
+    art: 'forest',
     name: 'Patient Health Risk Prediction',
     description: 'Predicts patient health risk from clinical inputs and serves it through an API.',
     stack: ['Random Forest', 'FastAPI'],
     links: [{ label: 'Source', url: 'https://github.com/amar7773/Health_Monitring' }],
   },
   {
+    art: 'classes',
     name: 'Email Spam Prediction System',
     description: 'Text classifier that separates spam from genuine email.',
     stack: ['NLTK', 'TF-IDF', 'Logistic Regression', 'FastAPI'],
     links: [{ label: 'Source', url: 'https://github.com/amar7773/email-spam-message-detectaion' }],
   },
   {
+    art: 'fit',
     name: 'California House Price & Loan Risk Models',
     description: 'Two models: one estimates house prices, the other loan risk.',
     stack: ['Scikit-learn', 'FastAPI'],
@@ -291,6 +295,31 @@ const allSocials: { label: string; icon: LucideIcon; url: string }[] = [
   { label: 'Upwork', icon: Briefcase, url: links.upwork },
 ]
 export const socials = allSocials.filter((s) => s.url)
+
+/**
+ * Skills proven by a project but not named in its `stack` above.
+ * Use project ids, archive names, 'MERN web apps' or 'This website'.
+ */
+export const skillProof: Record<string, string[]> = {
+  LLMs: ['lipsora', 'avtar-hr'],
+  RAG: ['lipsora', 'avtar-hr'],
+  NLP: ['avtar-hr', 'Email Spam Prediction System'],
+  Python: ['Patient Health Risk Prediction', 'Email Spam Prediction System', 'California House Price & Loan Risk Models'],
+  Pandas: ['California House Price & Loan Risk Models'],
+  NumPy: ['California House Price & Loan Risk Models'],
+  'Node.js': ['MERN web apps'],
+  'Express.js': ['MERN web apps'],
+  MongoDB: ['MERN web apps'],
+  'REST APIs': ['b2b-orders', 'avtar-hr'],
+  'Razorpay Integration': ['lipsora'],
+  'React.js': ['lipsora', 'erp-suite', 'costing', 'lead-extractor', 'avtar-hr', 'MERN web apps', 'This website'],
+  TypeScript: ['This website'],
+  Vite: ['This website'],
+  'Tailwind CSS': ['This website'],
+  Git: ['This website'],
+  GitHub: ['This website'],
+  'Hostinger VPS': ['erp-suite'],
+}
 
 /** Quick searches offered under the hero search. */
 export const sampleSearches = ['AI SaaS in Python', 'Manufacturing ERP', 'Android app', 'Voice assistant']
